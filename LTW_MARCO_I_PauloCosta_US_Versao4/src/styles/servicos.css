@@ -1,0 +1,1774 @@
+/* =========================================
+   ESPLANADA MORABEZA
+   PÁGINA DE SERVIÇOS
+========================================= */
+
+
+/* =========================================
+   1. INTRODUÇÃO
+========================================= */
+
+#servicos-introducao {
+    width: 100%;
+    padding: 45px 5% 30px;
+
+    text-align: center;
+}
+
+.servicos-subtitle {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+
+    color: var(--cor-destaque);
+}
+
+#servicos-introducao h1 {
+    margin-bottom: 15px;
+
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600;
+
+    color: var(--cor-primaria);
+}
+
+#servicos-introducao p {
+    max-width: 750px;
+
+    margin: 0 auto;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: var(--cor-texto);
+}
+
+
+/* =========================================
+   2. CARTÕES DOS SERVIÇOS
+   Utilizados também na página inicial
+========================================= */
+
+#servicos {
+    margin: 0 5%;
+    padding: 25px 0;
+
+    border-top: 1px solid var(--cor-secundaria);
+}
+
+#servicos .section-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.servicos-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 20px;
+    min-height: 110px;
+
+    background-color: var(--cor-branca);
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.cartao i {
+    font-size: 26px;
+
+    color: var(--cor-destaque);
+}
+
+.cartao h3 {
+    font-size: 16px;
+    font-weight: 500;
+
+    color: var(--cor-primaria);
+}
+
+.cartao p {
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: var(--cor-texto);
+}
+
+.cartao:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 6px 15px
+                rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================
+   3. SECÇÃO DA EMENTA
+========================================= */
+
+#ementa {
+    margin: 0 5%;
+    padding: 35px 0;
+
+    border-top: 1px solid var(--cor-secundaria);
+}
+
+#ementa .servicos-subtitle {
+    text-align: center;
+}
+
+#ementa .section-title {
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+.ementa-descricao {
+    font-size: 14px;
+
+    color: var(--cor-texto);
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   4. PESQUISA E FILTROS
+========================================= */
+
+.ementa-filtros {
+    display: flex;
+    align-items: flex-end;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    background-color: var(--cor-branca);
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+}
+
+/* Campo individual */
+
+.campo-filtro {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+/* Etiquetas */
+
+.campo-filtro label {
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--cor-primaria);
+}
+
+/* Área de pesquisa */
+
+.pesquisa-container {
+    position: relative;
+}
+
+.pesquisa-container i {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    transform: translateY(-50%);
+
+    color: var(--cor-destaque);
+
+    pointer-events: none;
+}
+
+/* Campos do formulário */
+
+.campo-filtro input,
+.campo-filtro select {
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #D8D8D8;
+    border-radius: 8px;
+
+    background-color: var(--cor-fundo);
+
+    color: var(--cor-texto);
+
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+}
+
+#pesquisa_produto {
+    padding-left: 40px;
+}
+
+/* Campo seleccionado */
+
+.campo-filtro input:focus,
+.campo-filtro select:focus {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 1px;
+}
+
+/* Botão limpar */
+
+#limpar_filtros {
+    min-height: 44px;
+
+    gap: 8px;
+
+    font-family: var(--fonte-principal);
+}
+
+
+/* =========================================
+   5. TABELA DE PRODUTOS
+========================================= */
+
+.tabela-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background-color: var(--cor-branca);
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px
+                rgba(0, 0, 0, 0.06);
+}
+
+#tabela_produtos {
+    width: 100%;
+    min-width: 550px;
+
+    border-collapse: collapse;
+
+    font-size: 14px;
+}
+
+/* Legenda da tabela */
+
+#tabela_produtos caption {
+    padding: 12px;
+
+    font-size: 13px;
+
+    color: var(--cor-texto);
+
+    text-align: left;
+}
+
+/* Cabeçalho da tabela */
+
+#tabela_produtos thead {
+    background-color: var(--cor-primaria);
+
+    color: var(--cor-branca);
+}
+
+#tabela_produtos th {
+    padding: 16px 18px;
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Células da tabela */
+
+#tabela_produtos td {
+    padding: 14px 18px;
+
+    border-bottom: 1px solid #E8E8E8;
+
+    color: var(--cor-texto);
+}
+
+/* Coluna de numeração */
+
+#tabela_produtos th:first-child,
+#tabela_produtos td:first-child {
+    width: 60px;
+
+    text-align: center;
+}
+
+/* Linhas alternadas */
+
+#tabela_produtos tbody tr:nth-child(even) {
+    background-color: #F5F1EB;
+}
+
+/* Efeito ao passar o rato */
+
+#tabela_produtos tbody tr:hover {
+    background-color: #E9EFE9;
+}
+
+/* Coluna de preços */
+
+#tabela_produtos th:last-child,
+#tabela_produtos td:last-child {
+    text-align: right;
+
+    white-space: nowrap;
+}
+
+#tabela_produtos .preco {
+    font-weight: 600;
+
+    color: var(--cor-primaria);
+}
+
+/* Ocultar produtos filtrados */
+
+#tabela_produtos tr[hidden] {
+    display: none;
+}
+
+/* Última linha */
+
+#tabela_produtos tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   6. MENSAGENS E CONTAGEM
+========================================= */
+
+#sem_resultados {
+    padding: 25px;
+
+    margin-top: 10px;
+
+    background-color: var(--cor-branca);
+
+    border-radius: 8px;
+
+    text-align: center;
+    font-size: 15px;
+
+    color: var(--cor-destaque);
+}
+
+#sem_resultados[hidden] {
+    display: none;
+}
+
+#total_produtos {
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    text-align: right;
+
+    color: var(--cor-primaria);
+}
+
+
+/* =========================================
+   7. OBSERVAÇÕES
+========================================= */
+
+.ementa-nota {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px 20px;
+
+    margin-top: 20px;
+
+    background-color: #F2E9DA;
+
+    border-left: 4px solid var(--cor-destaque);
+
+    border-radius: 6px;
+}
+
+.ementa-nota i {
+    margin-top: 4px;
+
+    font-size: 18px;
+
+    color: var(--cor-destaque);
+}
+
+.ementa-nota p {
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    color: var(--cor-texto);
+}
+
+
+/* =========================================
+   8. CONVITE E CONTACTO
+========================================= */
+
+#servicos-contacto {
+    padding: 20px 5% 40px;
+}
+
+.servicos-contacto-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 40px 8%;
+
+    background-color: var(--cor-primaria);
+
+    color: var(--cor-branca);
+
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.servicos-contacto-container > i {
+    font-size: 35px;
+
+    color: var(--cor-secundaria);
+}
+
+.servicos-contacto-container h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 600;
+}
+
+.servicos-contacto-container p {
+    max-width: 750px;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Botões */
+
+.servicos-contacto-botoes {
+    display: flex;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+.servicos-contacto-botoes .btn-default {
+    gap: 10px;
+
+    background-color: var(--cor-secundaria);
+
+    color: var(--cor-primaria);
+}
+
+.servicos-contacto-botoes .btn-default:hover {
+    background-color: var(--cor-branca);
+}
+
+
+/* =========================================
+   9. DESIGN RESPONSIVO
+========================================= */
+
+/* Tablets */
+
+@media screen and (max-width: 1024px) {
+
+    .ementa-filtros {
+        gap: 12px;
+    }
+
+    #tabela_produtos th,
+    #tabela_produtos td {
+        padding: 12px;
+    }
+
+}
+
+
+/* Telemóveis */
+
+@media screen and (max-width: 768px) {
+
+    #servicos-introducao {
+        padding: 35px 5% 25px;
+    }
+
+    #servicos-introducao h1 {
+        font-size: 28px;
+    }
+
+    #servicos-introducao p {
+        font-size: 14px;
+    }
+
+    .servicos-subtitle {
+        font-size: 12px;
+    }
+
+    /* Cartões verticais */
+
+    .servicos-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Filtros verticais */
+
+    .ementa-filtros {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 15px;
+    }
+
+    .campo-filtro {
+        width: 100%;
+    }
+
+    #limpar_filtros {
+        width: 100%;
+    }
+
+    /* Tabela */
+
+    #tabela_produtos {
+        font-size: 13px;
+    }
+
+    #tabela_produtos th {
+        font-size: 13px;
+    }
+
+    /* Informação */
+
+    .ementa-nota p {
+        font-size: 12px;
+    }
+
+    /* Contacto */
+
+    .servicos-contacto-container {
+        padding: 30px 6%;
+    }
+
+    .servicos-contacto-container h2 {
+        font-size: 23px;
+    }
+
+    .servicos-contacto-container p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* Telemóveis pequenos */
+
+@media screen and (max-width: 480px) {
+
+    #servicos-introducao h1 {
+        font-size: 25px;
+    }
+
+    #ementa .section-title {
+        font-size: 23px;
+    }
+
+    .servicos-contacto-botoes {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .servicos-contacto-botoes .btn-default {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   10. LAYOUT PRINCIPAL DOS SERVIÇOS
+
+   Ficha de Exercícios 4
+
+   Menu vertical: 220px
+   Conteúdo principal: 1fr
+========================================= */
+
+.servicos-layout {
+
+    display: grid;
+
+    grid-template-columns: 220px 1fr;
+
+    align-items: start;
+
+    gap: 25px;
+
+    width: 100%;
+
+    padding: 25px 5% 40px;
+
+}
+
+
+/* =========================================
+   10.1. COLUNA LATERAL
+========================================= */
+
+.servicos-sidebar {
+
+    width: 100%;
+
+    min-width: 0;
+
+    position: sticky;
+
+    top: 90px;
+
+}
+
+
+/* =========================================
+   10.2. MENU VERTICAL
+========================================= */
+
+.menu-vertical {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 20px 15px;
+
+    background-color: var(--cor-primaria);
+
+    color: var(--cor-branca);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* Título do menu */
+
+.menu-vertical h2 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding-bottom: 15px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: var(--cor-branca);
+
+    border-bottom:
+        1px solid var(--cor-secundaria);
+
+}
+
+
+/* Ícone do título */
+
+.menu-vertical h2 i {
+
+    color: var(--cor-secundaria);
+
+}
+
+
+/* Lista de opções */
+
+.menu-vertical ul {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* Elementos individuais */
+
+.menu-vertical li {
+
+    width: 100%;
+
+}
+
+
+/* =========================================
+   10.3. LIGAÇÕES DO MENU VERTICAL
+========================================= */
+
+.menu-vertical a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    color: var(--cor-branca);
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    transition:
+
+        background-color 0.3s ease,
+
+        color 0.3s ease,
+
+        transform 0.3s ease;
+
+}
+
+
+/* Ícones do menu */
+
+.menu-vertical a i {
+
+    width: 18px;
+
+    flex-shrink: 0;
+
+    font-size: 15px;
+
+    text-align: center;
+
+    color: var(--cor-secundaria);
+
+}
+
+
+/* Efeito hover e focus */
+
+.menu-vertical a:hover,
+
+.menu-vertical a:focus-visible {
+
+    background-color: var(--cor-secundaria);
+
+    color: var(--cor-primaria);
+
+    transform: translateX(3px);
+
+}
+
+
+.menu-vertical a:hover i,
+
+.menu-vertical a:focus-visible i {
+
+    color: var(--cor-primaria);
+
+}
+
+
+/* Opção activa */
+
+.menu-vertical a.ativo,
+
+.menu-vertical a[aria-current="location"] {
+
+    background-color: var(--cor-secundaria);
+
+    color: var(--cor-primaria);
+
+}
+
+
+.menu-vertical a.ativo i,
+
+.menu-vertical a[aria-current="location"] i {
+
+    color: var(--cor-primaria);
+
+}
+
+
+/* =========================================
+   10.4. COLUNA PRINCIPAL
+========================================= */
+
+.servicos-conteudo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 25px;
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+/* Retirar margens duplicadas */
+
+.servicos-conteudo #servicos,
+
+.servicos-conteudo #ementa,
+
+.servicos-conteudo #servicos-contacto {
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 25px 0;
+
+}
+
+
+/* =========================================
+   10.5. CARTÕES DOS SERVIÇOS
+========================================= */
+
+.servicos-conteudo .servicos-container {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 15px;
+
+}
+
+
+.servicos-conteudo .cartao {
+
+    min-width: 0;
+
+    padding: 25px 15px;
+
+    border: 1px solid var(--cor-secundaria);
+
+}
+
+
+.servicos-conteudo .cartao:focus-within {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.10);
+
+}
+
+
+/* =========================================
+   10.6. DESCRIÇÃO DA EMENTA
+========================================= */
+
+#ementa .ementa-descricao {
+
+    max-width: 65ch;
+
+    margin: 0 auto 30px;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   10.7. FORMATAÇÃO DOS FILTROS
+========================================= */
+
+.ementa-filtros {
+
+    flex-wrap: wrap;
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+.ementa-filtros .campo-filtro {
+
+    flex: 1 1 180px;
+
+    min-width: 0;
+
+}
+
+
+/* =========================================
+   10.8. TABELA RESPONSIVA
+========================================= */
+
+.servicos-conteudo .tabela-container {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    overflow-x: auto;
+
+}
+
+
+#tabela_produtos {
+
+    width: 100%;
+
+    min-width: 550px;
+
+}
+
+
+/* =========================================
+   10.9. CONTAGEM DOS PRODUTOS
+========================================= */
+
+#ementa #total_produtos {
+
+    width: 100%;
+
+    max-width: none;
+
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    text-align: right;
+
+    color: var(--cor-primaria);
+
+}
+
+
+/* Mensagem de pesquisa sem resultados */
+
+#ementa #sem_resultados {
+
+    width: 100%;
+
+    max-width: none;
+
+}
+
+
+/* =========================================
+   10.10. NOTA INFORMATIVA
+========================================= */
+
+.ementa-nota {
+
+    width: 100%;
+
+    align-items: flex-start;
+
+}
+
+
+.ementa-nota i {
+
+    flex-shrink: 0;
+
+}
+
+
+.ementa-nota p {
+
+    max-width: 65ch;
+
+    margin: 0;
+
+}
+
+
+/* =========================================
+   10.11. CONVITE E CONTACTO
+========================================= */
+
+.servicos-contacto-container {
+
+    width: 100%;
+
+}
+
+
+.servicos-contacto-container p {
+
+    max-width: 65ch;
+
+    margin: 0 auto;
+
+}
+
+
+.servicos-contacto-botoes .btn-default:hover,
+
+.servicos-contacto-botoes .btn-default:focus-visible {
+
+    background-color: var(--cor-branca);
+
+    color: var(--cor-primaria);
+
+}
+
+
+/* =========================================
+   11. DESIGN RESPONSIVO
+========================================= */
+
+
+/* =========================================
+   11.1. ECRÃS ATÉ 1024px
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .servicos-layout {
+
+        grid-template-columns: 220px 1fr;
+
+        gap: 20px;
+
+        padding: 20px 4% 30px;
+
+    }
+
+
+    .menu-vertical {
+
+        padding: 15px 10px;
+
+    }
+
+
+    .servicos-conteudo .servicos-container {
+
+        gap: 12px;
+
+    }
+
+}
+
+
+/* =========================================
+   11.2. ECRÃS ATÉ 768px
+
+   Menu e conteúdo numa única coluna.
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .servicos-layout {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        padding: 20px 4% 30px;
+
+    }
+
+
+    .servicos-sidebar {
+
+        position: static;
+
+        width: 100%;
+
+    }
+
+
+    .menu-vertical {
+
+        width: 100%;
+
+        padding: 20px 15px;
+
+    }
+
+
+    .servicos-conteudo {
+
+        gap: 15px;
+
+    }
+
+
+    .servicos-conteudo #servicos,
+
+    .servicos-conteudo #ementa,
+
+    .servicos-conteudo #servicos-contacto {
+
+        padding: 20px 0;
+
+    }
+
+
+    .ementa-filtros {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .ementa-filtros .campo-filtro {
+
+        flex: 0 1 auto;
+
+        width: 100%;
+
+    }
+
+
+    #limpar_filtros {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =========================================
+   11.3. ECRÃS ATÉ 600px
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    #servicos-introducao h1 {
+
+        font-size: 26px;
+
+    }
+
+
+    #servicos-introducao p {
+
+        font-size: 14px;
+
+    }
+
+
+    .servicos-layout {
+
+        padding: 15px 4% 25px;
+
+    }
+
+
+    .menu-vertical h2 {
+
+        font-size: 15px;
+
+    }
+
+
+    .menu-vertical a {
+
+        font-size: 13px;
+
+    }
+
+
+    .servicos-conteudo .servicos-container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    #ementa .section-title {
+
+        font-size: 23px;
+
+    }
+
+
+    .servicos-contacto-container {
+
+        padding: 25px 15px;
+
+    }
+
+}
+
+
+/* =========================================
+   11.4. ECRÃS ATÉ 480px
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    #servicos-introducao h1 {
+
+        font-size: 24px;
+
+    }
+
+
+    .menu-vertical {
+
+        padding: 15px 10px;
+
+    }
+
+
+    .servicos-contacto-botoes {
+
+        flex-direction: column;
+
+        width: 100%;
+
+    }
+
+
+    .servicos-contacto-botoes .btn-default {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =========================================
+   12. ACESSIBILIDADE
+
+   Preferência de movimento reduzido
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-vertical a,
+
+    .servicos-conteudo .cartao,
+
+    .servicos-contacto-botoes .btn-default {
+
+        transition: none;
+
+    }
+
+
+    .menu-vertical a:hover,
+
+    .menu-vertical a:focus-visible,
+
+    .servicos-conteudo .cartao:hover,
+
+    .servicos-conteudo .cartao:focus-within,
+
+    .servicos-contacto-botoes .btn-default:hover,
+
+    .servicos-contacto-botoes .btn-default:focus-visible {
+
+        transform: none;
+
+    }
+
+}
+
+/* =====================================================
+   ESPLANADA MORABEZA
+   FICHA DE EXERCICIOS 5
+
+   13. SIMULADOR DE ORCAMENTO
+   ===================================================== */
+
+
+/* =====================================================
+   13.1. SECCAO PRINCIPAL
+   ===================================================== */
+
+#simulador-orcamento {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 25px 0;
+
+    border-top: 1px solid var(--cor-secundaria);
+
+}
+
+
+/* Texto introdutorio */
+
+#simulador-orcamento > p {
+
+    margin: 0 auto 20px;
+
+    max-width: 65ch;
+
+    text-align: center;
+
+}
+
+
+/* Titulos */
+
+#simulador-orcamento .servicos-subtitle,
+
+#simulador-orcamento .section-title {
+
+    text-align: center;
+
+}
+
+
+/* =====================================================
+   13.2. FORMULARIO DO ORCAMENTO
+
+   CSS Grid:
+
+   Produto    - 2fr
+   Quantidade - 1fr
+   Botao      - auto
+   ===================================================== */
+
+#form-orcamento {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    background: var(--cor-branca);
+
+    border: 1px solid var(--cor-secundaria);
+
+    border-radius: 12px;
+
+}
+
+
+/* =====================================================
+   13.3. CAMPOS DO FORMULARIO
+   ===================================================== */
+
+.orcamento-campo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 8px;
+
+}
+
+
+/* Labels */
+
+.orcamento-campo label {
+
+    font-weight: 500;
+
+    color: var(--cor-primaria);
+
+}
+
+
+/* Select e input */
+
+.orcamento-campo select,
+
+.orcamento-campo input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 44px;
+
+    padding: 10px;
+
+    border: 1px solid #D8D8D8;
+
+    border-radius: 8px;
+
+    background: var(--cor-fundo);
+
+    color: var(--cor-texto);
+
+    font: inherit;
+
+}
+
+
+/* =====================================================
+   13.4. ACESSIBILIDADE
+
+   Realce dos campos e do botao
+   durante a navegacao por teclado.
+   ===================================================== */
+
+.orcamento-campo select:focus-visible,
+
+.orcamento-campo input:focus-visible,
+
+#form-orcamento button:focus-visible {
+
+    outline: 2px solid var(--cor-primaria);
+
+    outline-offset: 2px;
+
+}
+
+
+/* =====================================================
+   13.5. BOTAO ADICIONAR
+   ===================================================== */
+
+#form-orcamento button {
+
+    min-height: 44px;
+
+    font: inherit;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================================
+   13.6. MENSAGEM DE ESTADO
+   ===================================================== */
+
+#simulador-orcamento #estado-orcamento {
+
+    min-height: 1.5em;
+
+    margin: 12px 0;
+
+    text-align: left;
+
+    color: var(--cor-primaria);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   13.7. RESUMO DO CARRINHO
+   ===================================================== */
+
+.orcamento-resumo {
+
+    padding: 20px;
+
+    background: var(--cor-branca);
+
+    border: 1px solid var(--cor-secundaria);
+
+    border-radius: 12px;
+
+    min-width: 0;
+
+}
+
+
+/* Titulo do carrinho */
+
+.orcamento-resumo h3 {
+
+    color: var(--cor-primaria);
+
+    margin-bottom: 12px;
+
+}
+
+
+/* =====================================================
+   13.8. CARRINHO VAZIO
+   ===================================================== */
+
+#carrinho-vazio {
+
+    color: var(--cor-texto);
+
+    margin: 0 0 12px;
+
+}
+
+
+/* Ocultar a mensagem quando existirem produtos */
+
+#carrinho-vazio[hidden] {
+
+    display: none;
+
+}
+
+
+/* =====================================================
+   13.9. LISTA DE COMPRAS
+   ===================================================== */
+
+#lista-carrinho {
+
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* Cada produto representa uma linha */
+
+#lista-carrinho li {
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #E8E8E8;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   13.10. TOTAIS DO ORCAMENTO
+   ===================================================== */
+
+.orcamento-totais {
+
+    display: grid;
+
+    gap: 8px;
+
+    margin-top: 16px;
+
+}
+
+
+/* Distribuir o titulo e o respetivo valor */
+
+#simulador-orcamento .orcamento-totais p {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    width: 100%;
+
+    max-width: none;
+
+    margin: 0;
+
+    padding: 10px;
+
+}
+
+
+/* Valores monetarios */
+
+.orcamento-totais output {
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   13.11. TOTAL FINAL A PAGAR
+   ===================================================== */
+
+.orcamento-pagar {
+
+    background: var(--cor-primaria);
+
+    color: var(--cor-branca);
+
+    border-radius: 8px;
+
+}
+
+
+#simulador-orcamento .orcamento-pagar span,
+
+#simulador-orcamento .orcamento-pagar output {
+
+    color: var(--cor-branca);
+
+}
+
+
+/* Nota informativa */
+
+#simulador-orcamento .orcamento-nota {
+
+    font-size: 13px;
+
+    margin: 15px auto 0;
+
+}
+
+
+/* =====================================================
+   13.12. RESPONSIVIDADE
+
+   Ecras com largura maxima de 768px
+   ===================================================== */
+
+@media screen and (max-width: 768px) {
+
+    #form-orcamento {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #form-orcamento button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =====================================================
+   13.13. ECRAS PEQUENOS
+   ===================================================== */
+
+@media screen and (max-width: 600px) {
+
+    #form-orcamento,
+
+    .orcamento-resumo {
+
+        padding: 15px;
+
+    }
+
+}
+
+
+/* =====================================================
+   13.14. MOVIMENTO REDUZIDO
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #form-orcamento button {
+
+        transition: none;
+
+        transform: none;
+
+    }
+
+}

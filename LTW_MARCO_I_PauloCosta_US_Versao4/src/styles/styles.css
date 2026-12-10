@@ -1,0 +1,86 @@
+/* =========================================
+   ESPLANADA MORABEZA
+
+   
+   Layouts, site responsivo e efeitos
+
+   FICHEIRO PRINCIPAL DE ESTILOS
+========================================= */
+
+
+/* =========================================
+   1. CONFIGURAÇÕES GLOBAIS
+========================================= */
+
+@import url("./marco.css");
+
+
+/* =========================================
+   2. CABEÇALHO E MENU FLEXBOX
+========================================= */
+
+@import url("./header.css");
+
+
+/* =========================================
+   3. PÁGINA INICIAL
+
+   Flexbox e destaques do negócio.
+========================================= */
+
+@import url("./home.css");
+
+
+/* =========================================
+   4. PÁGINA SOBRE
+
+   Layout e cartões com CSS Grid.
+========================================= */
+
+@import url("./sobre.css");
+
+
+/* =========================================
+   5. PÁGINA SERVIÇOS
+
+   Layout Grid, menu vertical,
+   filtros e tabela de produtos.
+========================================= */
+
+@import url("./servicos.css");
+
+
+/* =========================================
+   6. PÁGINA CONTACTOS
+
+   Formulário, informações de contacto,
+   tabela de horários e localização.
+========================================= */
+
+@import url("./contacto.css");
+
+
+/* =========================================
+   7. RODAPÉ
+========================================= */
+
+@import url("./footer.css");
+
+
+/* =========================================
+   8. DESIGN RESPONSIVO
+
+   Deve permanecer no final para permitir
+   a sobreposição das regras anteriores.
+
+   Media queries:
+   - 1024px
+   - 768px
+   - 600px
+   - 480px
+
+   Inclui também as preferências
+   de movimento reduzido.
+========================================= */
+
+@import url("./responsive.css");
