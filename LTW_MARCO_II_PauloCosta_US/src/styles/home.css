@@ -1,0 +1,86 @@
+/* Pagina inicial: fotografia fluida e Flexbox. */
+#home {
+    width: 100%;
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(28px, 6vw, 70px) 5%;
+}
+
+#cta {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#cta .title { color: var(--cor-texto); }
+#cta .title span { color: var(--cor-primaria); }
+#cta .description { font-size: 1.1rem; color: var(--cor-texto-secundario); }
+
+#cta_buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#phone_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    min-height: 44px;
+    background: var(--cor-branca);
+    color: var(--cor-primaria);
+    text-decoration: none;
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    font-weight: 600;
+}
+
+#phone_button .btn-default { padding: 8px 12px; min-height: 36px; }
+
+#banner {
+    flex: 0 1 44%;
+    min-width: 0;
+}
+
+#banner img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    margin: auto;
+}
+
+@media (max-width: 900px) {
+    #home {
+        flex-direction: column;
+        text-align: center;
+        gap: 28px;
+    }
+
+    #cta {
+        width: 100%;
+        align-items: center;
+    }
+
+    #cta_buttons, #cta .social-media-buttons {
+        justify-content: center;
+    }
+
+    #banner {
+        width: min(100%, 480px);
+        flex: 0 1 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    #home { padding: 24px 5%; }
+    #cta { gap: 18px; }
+    #cta .description { font-size: 1rem; }
+}

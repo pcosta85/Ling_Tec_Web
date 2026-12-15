@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça os animais e produtos disponíveis na Aquapet, em Cabo Verde.">
+    <title>Lista de Produtos | Aquapet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="src/styles/styles.css">
+    <script src="src/javascript/script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Saltar para o conteúdo</a>
+    <header>
+        <nav id="navbar" aria-label="Navegação principal">
+            <a href="index.html" id="nav_logo" aria-label="Aquapet - Página inicial">
+                <i class="fa-solid fa-house" aria-hidden="true"></i> AQUAPET
+            </a>
+            <ul id="nav_list">
+                <li class="nav-item"><a href="index.html">Início</a></li>
+                <li class="nav-item active"><a href="produtos.html" aria-current="page">Lista de Produtos</a></li>
+                <li class="nav-item"><a href="contactos.html">Entrar em Contato</a></li>
+                <li class="nav-item"><a href="sobre.html">Sobre Nós</a></li>
+            </ul>
+            <button type="button" id="mobile_btn" aria-label="Abrir menu"
+                    aria-expanded="false" aria-controls="mobile_menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                <span>Menu</span>
+            </button>
+        </nav>
+
+        <nav id="mobile_menu" aria-label="Navegação móvel" hidden>
+            <ul id="mobile_nav_list">
+                <li class="nav-item"><a href="index.html">Início</a></li>
+                <li class="nav-item active"><a href="produtos.html" aria-current="page">Lista de Produtos</a></li>
+                <li class="nav-item"><a href="contactos.html">Entrar em Contato</a></li>
+                <li class="nav-item"><a href="sobre.html">Sobre Nós</a></li>
+            </ul>
+        </nav>
+        <noscript>
+            <nav class="menu-sem-js" aria-label="Navegação alternativa">
+                <ul>
+                <li class="nav-item"><a href="index.html">Início</a></li>
+                <li class="nav-item active"><a href="produtos.html" aria-current="page">Lista de Produtos</a></li>
+                <li class="nav-item"><a href="contactos.html">Entrar em Contato</a></li>
+                <li class="nav-item"><a href="sobre.html">Sobre Nós</a></li>
+                </ul>
+            </nav>
+        </noscript>
+    </header>
+    <main id="content" tabindex="-1">
+        <section class="pagina" aria-labelledby="titulo-produtos">
+            <h1 id="titulo-produtos">Lista de Produtos</h1>
+            <p>Conheça a seleção de animais e produtos no nosso site oficial da Aquapet.</p>
+            <div class="tabela-rolagem" role="region" aria-label="Tabela de produtos e preços" tabindex="0">
+                <table>
+                    <caption>Produtos Disponíveis</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">N.º</th>
+                            <th scope="col">Animal</th>
+                            <th scope="col">Preço</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">01</th>
+                            <td><a href="mesa1.html" class="produto-link">Tartaruga</a></td>
+                            <td>150,00 CVE</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">02</th>
+                            <td><a href="mesa2.html" class="produto-link">Oranda</a></td>
+                            <td>1.000,00 CVE</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">03</th>
+                            <td><a href="mesa3.html" class="produto-link">Palhaço Shubunkim</a></td>
+                            <td>650,00 CVE</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">04</th>
+                            <td><a href="mesa4.html" class="produto-link">Danio-Zebra</a></td>
+                            <td>350,00 CVE</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="nota"><strong>Nota:</strong> Os envios para as restantes ilhas estão sujeitos ao pagamento de uma
+                taxa de envio.</p>
+        </section>
+        <!-- Marco 2 — simulador de orçamento no cliente. -->
+        <section class="pagina" id="orcamento" aria-labelledby="titulo-orcamento">
+            <div class="bloco">
+                <h2 id="titulo-orcamento">Simulador de orçamento</h2>
+                <p>Selecione um produto e uma quantidade entre 1 e 20.
+                    Receba 10% de desconto quando o total bruto atingir 1 000 CVE.</p>
+                <p id="aviso-orcamento">Simulação sem pagamento ou envio de encomendas.
+                    A eventual taxa de envio não está incluída.</p>
+
+                <form id="form-orcamento" class="formulario" novalidate>
+                    <div class="grelha-orcamento">
+                        <div class="campo">
+                            <label for="orcamento-produto">Produto</label>
+                            <select id="orcamento-produto" name="produto"
+                                    required aria-describedby="erro-produto">
+                                <option value="">Selecione um produto</option>
+                            </select>
+                            <p id="erro-produto" class="erro-orcamento"></p>
+                        </div>
+                        <div class="campo">
+                            <label for="orcamento-quantidade">Quantidade</label>
+                            <input id="orcamento-quantidade" name="quantidade"
+                                   type="number" min="1" max="20" step="1" value="1"
+                                   required aria-describedby="ajuda-quantidade erro-quantidade">
+                            <small id="ajuda-quantidade">Número inteiro de 1 a 20 por linha.</small>
+                            <p id="erro-quantidade" class="erro-orcamento"></p>
+                        </div>
+                        <button id="adicionar-compra" type="submit" disabled>
+                            Adicionar ao orçamento
+                        </button>
+                    </div>
+                </form>
+
+                <noscript>
+                    <p class="nota">Ative o JavaScript para utilizar o simulador.</p>
+                </noscript>
+
+                <h3>Produtos selecionados</h3>
+                <div class="tabela-rolagem" role="region"
+                     aria-label="Linhas do orçamento" tabindex="0">
+                    <table class="tabela-orcamento">
+                        <caption>Orçamento atual</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">N.º</th>
+                                <th scope="col">Produto</th>
+                                <th scope="col">Quantidade</th>
+                                <th scope="col">Preço unitário</th>
+                                <th scope="col">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-compras">
+                            <tr><td colspan="5">Ainda não existem produtos selecionados.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <dl class="totais-orcamento">
+                    <div>
+                        <dt>Total bruto</dt>
+                        <dd id="total-bruto">0,00 CVE</dd>
+                    </div>
+                    <div>
+                        <dt>Desconto</dt>
+                        <dd id="desconto">0,00 CVE</dd>
+                    </div>
+                    <div class="total-final">
+                        <dt>Valor a pagar</dt>
+                        <dd id="valor-pagar">0,00 CVE</dd>
+                    </div>
+                </dl>
+                <button id="limpar-orcamento" class="btn-default" type="button" disabled>
+                    Limpar orçamento
+                </button>
+                <p id="estado-orcamento" role="status" aria-live="polite"
+                   aria-atomic="true"></p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Aquapet.</span>
+            <div class="social-media-buttons">
+                <a href="https://www.facebook.com/aquapet.lda" target="_blank"
+                   rel="noopener noreferrer" aria-label="Facebook da Aquapet">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook
+                </a>
+                <a href="https://www.instagram.com/aquapetlda" target="_blank"
+                   rel="noopener noreferrer" aria-label="Instagram da Aquapet">
+                    <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

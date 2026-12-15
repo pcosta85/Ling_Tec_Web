@@ -1,0 +1,100 @@
+/* Estilos comuns das paginas internas. Sem redefinir cabecalho ou rodape. */
+.pagina {
+    width: 100%;
+    max-width: var(--largura-maxima);
+    margin-inline: auto;
+    padding: 35px 5% 50px;
+    min-width: 0;
+}
+
+.pagina h1 { margin-bottom: 18px; }
+.pagina h2 { margin: 22px 0 12px; }
+.pagina h3 { margin: 20px 0 10px; }
+.pagina p { margin: 10px 0; }
+.pagina ul, .pagina ol { padding-inline-start: 24px; }
+.pagina li { margin-block: 4px; overflow-wrap: anywhere; }
+
+.bloco {
+    min-width: 0;
+    background: var(--cor-branca);
+    padding: clamp(16px, 2.5vw, 26px);
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.bloco > h2:first-child { margin-top: 0; }
+
+/* Grid adaptativo: os cinco blocos da pagina Sobre Nos. */
+.grelha-sobre {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.grelha-sobre .bloco {
+    height: 100%;
+    transition: box-shadow 0.2s ease;
+}
+
+.grelha-sobre .bloco:hover {
+    box-shadow: 0 5px 16px #0002;
+}
+
+/* Tabelas: a rolagem horizontal fica confinada ao contentor. */
+.tabela-rolagem {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--cor-linha);
+    border-radius: 8px;
+    background: var(--cor-branca);
+}
+
+.tabela-rolagem table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 420px;
+}
+
+.tabela-rolagem caption {
+    padding: 12px;
+    color: var(--cor-texto);
+    font-size: 1.15rem;
+    font-weight: 700;
+    caption-side: top;
+}
+
+.tabela-rolagem th, .tabela-rolagem td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--cor-linha);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+}
+
+.tabela-rolagem thead th {
+    background: var(--cor-tabela);
+    color: var(--cor-texto);
+}
+
+.tabela-rolagem tbody tr:nth-child(even) { background: #f2f8f6; }
+.tabela-rolagem tbody tr:hover { background: #e1f0eb; }
+.tabela-rolagem tbody tr:last-child > * { border-bottom: 0; }
+
+.nota {
+    color: var(--cor-texto-secundario);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .pagina { padding: 24px 5% 35px; }
+}
+
+@media (max-width: 600px) {
+    .grelha-sobre { grid-template-columns: 1fr; }
+    .tabela-rolagem th, .tabela-rolagem td { padding: 9px; }
+}

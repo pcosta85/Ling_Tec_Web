@@ -1,0 +1,163 @@
+/* Contactos: Flexbox na introducao e Grid no formulario/horario. */
+#contacto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 40px);
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    padding: 35px 5% 15px;
+}
+
+#aqua_cont {
+    width: clamp(128px, 22vw, 220px);
+    height: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+#entrar_em_contacto { flex: 1; min-width: 0; }
+
+#contact_info {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    background: var(--cor-branca);
+    font-style: normal;
+}
+
+.contact_item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    overflow-wrap: anywhere;
+    margin-bottom: 8px;
+}
+
+.contact_item:last-child { margin-bottom: 0; }
+
+.grelha-contactos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.formulario, .horario-contacto { min-width: 0; }
+.horario-contacto .tabela-rolagem { margin-bottom: 0; }
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.campo label { font-weight: 700; }
+
+.campo input, .campo select, .campo textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    color: var(--cor-texto);
+    background: var(--cor-branca);
+}
+
+.campo textarea { resize: vertical; min-height: 110px; }
+
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .grelha-contactos { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    #contacto {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px 5% 0;
+    }
+    #aqua_cont { margin: auto; width: min(100%, 180px); }
+}
+
+@media (max-width: 600px) {
+    .formulario button { width: 100%; }
+}
+
+/* Marco 2 — validacao e acessibilidade do formulario de contacto. */
+#campos-contacto {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+#campos-contacto legend {
+    color: var(--cor-primaria);
+    font-weight: 700;
+    margin: 12px 0 8px;
+    padding: 0;
+}
+
+#form-contacto .ajuda-contacto {
+    color: var(--cor-texto-secundario);
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+}
+
+#form-contacto [aria-invalid="true"] {
+    border: 2px solid #9c2727;
+}
+
+#form-contacto .erro-contacto {
+    margin: 0;
+    color: #9c2727;
+    font-size: 0.95rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#form-contacto .erro-contacto:empty {
+    display: none;
+}
+
+#form-contacto fieldset:disabled button {
+    background: #d1e9e3;
+    color: #465d59;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* O elemento role=status permanece no DOM mesmo quando vazio. */
+#estado-formulario {
+    min-height: 1.6em;
+    margin: 16px 0 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    overflow-wrap: anywhere;
+}
+
+#estado-formulario[data-estado="erro"] {
+    color: #9c2727;
+    background: #fff2f2;
+    border-left: 4px solid #9c2727;
+    padding: 12px;
+}
+
+#estado-formulario[data-estado="sucesso"] {
+    color: #24583b;
+    background: #e9f5f1;
+    border-left: 4px solid #24583b;
+    padding: 12px;
+}

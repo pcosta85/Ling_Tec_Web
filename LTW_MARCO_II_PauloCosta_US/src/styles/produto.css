@@ -1,0 +1,211 @@
+/* Tabela, paginas de detalhe e estilos reutilizaveis de produtos. */
+.produto-link {
+    display: inline-block;
+    padding: 6px 0;
+    color: var(--cor-primaria);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+/* Precos sem quebra de linha na tabela dos produtos. */
+#titulo-produtos ~ .tabela-rolagem td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Páginas individuais: preservar a proporção original das imagens. */
+.pagina-detalhe { max-width: 1000px; }
+
+.imagem-produto {
+    width: min(100%, 450px);
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    padding: 12px;
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    background: var(--cor-branca);
+    margin: 20px 0;
+}
+
+.informacoes-produto {
+    min-width: 0;
+    padding: clamp(16px, 3vw, 30px);
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    background: var(--cor-branca);
+}
+
+.titulo-guia {
+    color: var(--cor-primaria);
+    text-align: left;
+}
+
+.conteudo-aba { min-width: 0; line-height: 1.7; }
+.conteudo-aba p { max-width: 65ch; }
+
+.tabela-detalhes th {
+    width: 35%;
+    background: var(--cor-tabela);
+}
+
+.aviso-legal {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f2f8f6;
+    border-left: 4px solid var(--cor-secundaria);
+    border-radius: 6px;
+}
+
+/* Classes reutilizaveis para futuras galerias de produtos. */
+#produto { padding: 35px 5%; }
+
+#produtos, .grelha-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.prod, .grelha-fotos figure {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    background: var(--cor-branca);
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+.prod-image, .grelha-fotos img {
+    width: 100%;
+    height: auto;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.prod-title { margin-block: 10px; }
+.prod-heart { color: var(--cor-primaria); }
+.prod-description { color: var(--cor-texto-secundario); }
+.nota-prod { margin: 20px auto; max-width: 65ch; }
+
+.detalhe-produto {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.detalhe-produto img { width: min(100%, 300px); border-radius: var(--raio); }
+.detalhe-informacoes { flex: 1; min-width: 0; }
+.detalhe-preco { color: var(--cor-primaria); font-size: 1.5rem; font-weight: 700; }
+
+@media (max-width: 600px) {
+    .detalhe-produto { flex-direction: column; }
+    .imagem-produto { padding: 8px; }
+}
+
+/* Marco 2 — simulador de orçamento. */
+#orcamento { padding-top: 0; }
+
+.grelha-orcamento {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.grelha-orcamento .campo { margin: 0; }
+
+.grelha-orcamento button {
+    align-self: start;
+    margin-top: 31px;
+}
+
+#orcamento .campo select,
+#orcamento .campo input { background: var(--cor-branca); }
+
+#orcamento [aria-invalid="true"] {
+    border: 2px solid #9c2727;
+}
+
+#orcamento .erro-orcamento {
+    margin: 0;
+    color: #9c2727;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#orcamento .erro-orcamento:empty { display: none; }
+
+#orcamento small { color: var(--cor-texto-secundario); }
+
+.tabela-rolagem .tabela-orcamento { min-width: 650px; }
+
+.tabela-orcamento th:nth-child(n+3),
+.tabela-orcamento td:nth-child(n+3) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.totais-orcamento {
+    max-width: 540px;
+    margin: 24px 0 20px auto;
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    padding: 16px;
+}
+
+.totais-orcamento div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 8px 0;
+}
+
+.totais-orcamento dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.totais-orcamento .total-final {
+    border-top: 1px solid var(--cor-borda);
+    color: var(--cor-primaria);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+#orcamento button:disabled {
+    background: #d1e9e3;
+    color: #465d59;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#estado-orcamento {
+    min-height: 1.6em;
+    color: var(--cor-texto-secundario);
+}
+
+@media (max-width: 900px) {
+    .grelha-orcamento {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .grelha-orcamento button {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .grelha-orcamento { grid-template-columns: minmax(0, 1fr); }
+
+    #orcamento button { width: 100%; }
+}

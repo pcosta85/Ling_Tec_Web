@@ -1,0 +1,31 @@
+/* Rodape comum a todas as paginas. */
+footer {
+    width: 100%;
+    background: var(--cor-tabela);
+    border-top: 1px solid var(--cor-linha);
+}
+
+#footer_items {
+    width: 100%;
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#copyright {
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    #footer_items {
+        flex-direction: column;
+        text-align: center;
+    }
+    #footer_items .social-media-buttons { justify-content: center; }
+}
