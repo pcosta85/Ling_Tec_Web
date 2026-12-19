@@ -818,8 +818,8 @@ As capturas de ecrã encontram-se na pasta `evidencias/`.
 Os resultados observados correspondem aos valores esperados,
 confirmando o funcionamento do cálculo do orçamento e da
 aplicação automática do desconto.
----
 
+---
 # 13. Declaração de Utilização de Inteligência Artificial
 
 Durante o desenvolvimento deste projeto foi utilizada
@@ -832,7 +832,6 @@ A ferramenta foi utilizada para:
 - Organização do design responsivo.
 - Criação do simulador de orçamento.
 - Validação dos formulários.
-- Criação e organização da estrutura do README.
 
 Relativamente ao projeto inicial, foram aceites
 algumas das formatações propostas e alguns tópicos
@@ -842,7 +841,6 @@ Consigo explicar todo o código que entreguei: SIM
 
 
 ---
-
 # 14. Fontes e Referências
 
 ## Documentação Académica
@@ -851,6 +849,11 @@ Consigo explicar todo o código que entreguei: SIM
 - Unidade Curricular de Linguagem e Tecnologias Web.
 - Marco 2 – Enunciado CSS, design responsivo e JavaScript.
 - Fichas de Exercícios 4 e 5, relativas a CSS e JavaScript.
+- https://www.youtube.com/watch?v=8V3mw1w6h0U&t=266s
+- https://fontawesome.com/search?q=animais&ic=free-collection
+- https://fonts.google.com/specimen/Playfair+Display
+- https://www.homehost.com.br/blog/tutoriais/tabela-de-cores-html/
+- https://cdnjs.com/libraries/jquery
 
 ## Recursos Técnicos
 
@@ -860,10 +863,6 @@ Consigo explicar todo o código que entreguei: SIM
 - Font Awesome.
 - ScrollReveal.
 
-Os recursos e imagens originais foram preservados.
-Os direitos de utilização dos mesmos devem ser
-confirmados antes da publicação.
 
 ---
-
 © 2026 AquaPet – Projeto académico.
